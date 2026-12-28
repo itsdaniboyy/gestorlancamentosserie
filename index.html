@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Base de Dados — Série RP Hub</title>
+  <title>Temporadas & Episódios — Série RP Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-base: #07090f;
-      --bg-card: rgba(16, 22, 36, 0.85);
+      --bg-card: rgba(16, 22, 36, 0.84);
+      --bg-card-hover: rgba(23, 31, 50, 0.96);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -20,31 +21,72 @@
       --accent-primary: #8b5cf6;
       --accent-secondary: #ec4899;
       --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.14);
-      --emerald-border: rgba(16, 185, 129, 0.45);
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --emerald-border: rgba(16, 185, 129, 0.48);
       --gold: #fbbf24;
-      --gold-bg: rgba(251, 191, 36, 0.14);
-      --gold-border: rgba(251, 191, 36, 0.45);
+      --gold-bg: rgba(251, 191, 36, 0.15);
+      --gold-border: rgba(251, 191, 36, 0.48);
       --danger: #ef4444;
 
-      --radius-xl: 22px;
-      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
       --radius-md: 12px;
-      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
-      --transition: all 0.22s ease;
+      --shadow-card: 0 22px 55px rgba(0, 0, 0, 0.48);
+      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.12), transparent 40%),
-        radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.1), transparent 42%),
-        var(--bg-base);
+      background-color: var(--bg-base);
       color: var(--text-main);
       min-height: 100vh;
+      overflow-x: hidden;
       line-height: 1.5;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(139, 92, 246, 0.14), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(236, 72, 153, 0.12), transparent 45%),
+        radial-gradient(circle at 52% 90%, rgba(251, 191, 36, 0.07), transparent 48%),
+        var(--bg-base);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.38;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 360px;
+      height: 360px;
+      background: rgba(139, 92, 246, 0.28);
+      top: -90px;
+      left: -70px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: rgba(236, 72, 153, 0.22);
+      bottom: -110px;
+      right: -80px;
+      animation-delay: -7s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -24px) scale(1.09); }
     }
 
     /* Navbar */
@@ -53,7 +95,8 @@
       top: 0;
       z-index: 60;
       backdrop-filter: blur(18px);
-      background: rgba(7, 9, 15, 0.85);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 9, 15, 0.84);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -85,7 +128,8 @@
       place-items: center;
       font-family: 'Outfit', sans-serif;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
     }
 
     .brand-text strong {
@@ -122,18 +166,26 @@
     .nav-link:hover {
       color: var(--text-main);
       background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border-subtle);
     }
 
     .nav-link.active {
       color: #fff;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(236, 72, 153, 0.22));
-      border-color: rgba(167, 139, 250, 0.45);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.24));
+      border-color: rgba(167, 139, 250, 0.48);
+      box-shadow: 0 6px 20px rgba(139, 92, 246, 0.22);
     }
 
     .container {
       max-width: 1380px;
       margin: 0 auto;
-      padding: 28px 22px 70px;
+      padding: 28px 22px 76px;
+      animation: pageFadeIn 0.45s ease-out;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero-bar {
@@ -147,18 +199,20 @@
 
     .hero-title {
       font-family: 'Outfit', sans-serif;
-      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
       font-weight: 900;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #fff 20%, #cbd5e1 65%, #a78bfa 100%);
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 15%, #cbd5e1 62%, #c4b5fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-sub {
       color: var(--text-muted);
-      font-size: 0.94rem;
-      margin-top: 4px;
+      font-size: 0.95rem;
+      margin-top: 6px;
+      max-width: 680px;
     }
 
     .top-actions {
@@ -167,7 +221,6 @@
       flex-wrap: wrap;
     }
 
-    /* Botões */
     .btn {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
@@ -182,6 +235,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      text-decoration: none;
     }
 
     .btn:hover {
@@ -194,6 +248,13 @@
       background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
       border-color: transparent;
       color: #fff;
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.34);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, var(--gold));
+      border-color: transparent;
+      color: #090b10;
     }
 
     .btn-danger {
@@ -206,6 +267,39 @@
       padding: 6px 11px;
       font-size: 0.78rem;
       border-radius: 9px;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     /* Filtro de Séries */
@@ -244,23 +338,23 @@
     .series-pill:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
     .series-pill.active {
       color: #fff;
-      background: rgba(139, 92, 246, 0.25);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(236, 72, 153, 0.22));
       border-color: rgba(167, 139, 250, 0.55);
     }
 
-    /* Formulários */
+    /* Formulário Nova Temporada */
     .panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-xl);
-      padding: 20px;
+      padding: 22px;
       margin-bottom: 24px;
       box-shadow: var(--shadow-card);
     }
 
     .panel-title {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin-bottom: 14px;
     }
@@ -272,7 +366,7 @@
       align-items: end;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .form-grid { grid-template-columns: 1fr; }
     }
 
@@ -288,25 +382,26 @@
 
     .field input, .field select {
       width: 100%;
-      background: rgba(9, 13, 22, 0.9);
+      background: rgba(9, 13, 22, 0.92);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
       padding: 11px 13px;
       border-radius: var(--radius-md);
       font-family: inherit;
       font-size: 0.92rem;
+      transition: var(--transition);
     }
 
     .field input:focus, .field select:focus {
       outline: none;
       border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
     }
 
-    /* Alert Toast */
     .alert-box {
       display: none;
       margin-top: 12px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       font-size: 0.85rem;
       font-weight: 700;
@@ -328,7 +423,7 @@
     .seasons-list {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
 
     .season-card {
@@ -342,12 +437,12 @@
 
     .season-card.aired {
       border-color: var(--emerald-border);
-      box-shadow: 0 18px 42px rgba(16, 185, 129, 0.12);
+      box-shadow: 0 20px 48px rgba(16, 185, 129, 0.14);
     }
 
     .season-header {
-      padding: 18px 20px;
-      background: rgba(255, 255, 255, 0.02);
+      padding: 18px 22px;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.08), rgba(255, 255, 255, 0.01));
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
@@ -359,26 +454,27 @@
     .series-tag {
       display: inline-flex;
       align-items: center;
+      gap: 5px;
       font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: rgba(139, 92, 246, 0.2);
       color: #c4b5fd;
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      margin-bottom: 4px;
+      border: 1px solid rgba(139, 92, 246, 0.42);
+      margin-bottom: 5px;
     }
 
     .season-title {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
     }
 
     .season-subtitle {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
@@ -390,9 +486,9 @@
     }
 
     .status-toggle {
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       cursor: pointer;
       border: 1px solid var(--border-subtle);
@@ -405,6 +501,7 @@
       background: var(--emerald-bg);
       border-color: var(--emerald-border);
       color: #6ee7b7;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.22);
     }
 
     /* Tabela de Episódios */
@@ -413,7 +510,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 540px;
+      min-width: 560px;
     }
 
     th {
@@ -422,18 +519,18 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-dim);
-      padding: 11px 18px;
+      padding: 12px 20px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
     td {
-      padding: 13px 18px;
+      padding: 14px 20px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
     tr.special-row {
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), transparent 65%);
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(236, 72, 153, 0.05) 55%, transparent 90%);
       border-left: 4px solid var(--gold);
     }
 
@@ -441,60 +538,119 @@
       font-family: 'Outfit', sans-serif;
       font-weight: 800;
       color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.82rem;
     }
 
     .special-pill {
       display: inline-flex;
+      align-items: center;
+      gap: 4px;
       margin-left: 8px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.68rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.69rem;
       font-weight: 800;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       background: var(--gold-bg);
       color: var(--gold);
       border: 1px solid var(--gold-border);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.18);
     }
 
-    .add-ep-bar {
-      padding: 14px 18px;
-      background: rgba(8, 12, 22, 0.6);
+    /* Barra de Adicionar Episódio com Especiais Ricos */
+    .add-ep-box {
+      padding: 16px 20px;
+      background: rgba(8, 12, 22, 0.72);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .add-ep-main {
       display: grid;
-      grid-template-columns: 0.55fr 1.6fr auto 1fr auto;
+      grid-template-columns: 95px 1.6fr auto auto;
       gap: 10px;
       align-items: center;
     }
 
     @media (max-width: 820px) {
-      .add-ep-bar { grid-template-columns: 1fr; }
+      .add-ep-main { grid-template-columns: 1fr; }
     }
 
-    .add-ep-bar input[type="text"],
-    .add-ep-bar input[type="number"] {
-      background: rgba(16, 22, 36, 0.9);
+    .special-panel {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(251, 191, 36, 0.07);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      gap: 10px;
+      flex-direction: column;
+      animation: pageFadeIn 0.2s ease-out;
+    }
+
+    .special-panel.open {
+      display: flex;
+    }
+
+    .preset-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .preset-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--gold);
+      transition: var(--transition);
+    }
+
+    .preset-chip:hover {
+      background: rgba(251, 191, 36, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .add-ep-box input[type="text"],
+    .add-ep-box input[type="number"] {
+      background: rgba(16, 22, 36, 0.94);
       border: 1px solid var(--border-subtle);
       color: var(--text-main);
-      padding: 9px 11px;
-      border-radius: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       width: 100%;
     }
 
-    .check-inline {
-      display: flex;
+    .check-special {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.08);
+      font-size: 0.84rem;
+      font-weight: 800;
       color: var(--gold);
-      white-space: nowrap;
       cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
     }
 
     .empty-box {
       text-align: center;
-      padding: 40px 20px;
+      padding: 46px 20px;
       color: var(--text-muted);
       background: var(--bg-card);
       border: 1px dashed var(--border-subtle);
@@ -503,6 +659,11 @@
   </style>
 </head>
 <body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
   <nav class="navbar">
     <div class="nav-inner">
       <a class="brand" href="index.html">
@@ -525,7 +686,7 @@
     <header class="hero-bar">
       <div>
         <h1 class="hero-title">Temporadas & Episódios</h1>
-        <p class="hero-sub">Agora podes criar várias séries diferentes e ter a Temporada 1 em cada uma sem perder nenhum dado antigo.</p>
+        <p class="hero-sub">Base de dados multi-séries com suporte completo a <strong>Episódios Especiais (Parte 1 / Parte 2)</strong>, estado de temporada estreada e preservação total dos teus dados.</p>
       </div>
       <div class="top-actions">
         <button class="btn" onclick="exportBackup()">💾 Exportar Backup</button>
@@ -535,6 +696,26 @@
         </label>
       </div>
     </header>
+
+    <!-- Estatísticas -->
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div id="statSeries" class="stat-val">0</div>
+        <div class="stat-lbl">Séries Ativas</div>
+      </div>
+      <div class="stat-card">
+        <div id="statSeasons" class="stat-val">0</div>
+        <div class="stat-lbl">Temporadas</div>
+      </div>
+      <div class="stat-card">
+        <div id="statEpisodes" class="stat-val">0</div>
+        <div class="stat-lbl">Episódios</div>
+      </div>
+      <div class="stat-card">
+        <div id="statSpecials" class="stat-val" style="color:var(--gold);">0</div>
+        <div class="stat-lbl">Especiais / Partes</div>
+      </div>
+    </section>
 
     <!-- Nova Temporada -->
     <section class="panel-card">
@@ -571,6 +752,12 @@
   <script>
     const STORAGE_KEY = 'series_rp_seasons_db_v1';
     const DEFAULT_SERIES_NAME = 'Série Principal';
+    const SPECIAL_PRESETS = [
+      'ESPECIAL • PARTE 1',
+      'ESPECIAL • PARTE 2',
+      'ESPECIAL DUPLO',
+      'FINAL DE TEMPORADA'
+    ];
 
     let activeSeriesFilter = 'ALL';
 
@@ -581,7 +768,6 @@
         const parsed = JSON.parse(raw);
         const list = Array.isArray(parsed) ? parsed : (parsed.seasons || []);
 
-        // Migração segura: preserva tudo o que já existia e adiciona o campo `series`
         let migrated = false;
         const normalized = list.map((s, idx) => {
           const hasSeries = Boolean(s.series && String(s.series).trim());
@@ -592,7 +778,13 @@
             number: Number(s.number || s.seasonNumber || idx + 1),
             subtitle: s.subtitle || '',
             aired: Boolean(s.aired),
-            episodes: Array.isArray(s.episodes) ? s.episodes : []
+            episodes: Array.isArray(s.episodes) ? s.episodes.map((ep, eIdx) => ({
+              id: ep.id || `ep-${idx}-${eIdx}`,
+              number: Number(ep.number || ep.epNumber || eIdx + 1),
+              title: ep.title || ep.name || `Episódio ${eIdx + 1}`,
+              isSpecial: Boolean(ep.isSpecial || ep.special),
+              specialLabel: ep.specialLabel || ep.specialTag || ((ep.isSpecial || ep.special) ? 'ESPECIAL' : '')
+            })) : []
           };
         });
 
@@ -626,8 +818,6 @@
       }
 
       const seasons = loadSeasons();
-
-      // Só bloqueia se for a MESMA série E o MESMO número de temporada
       const exists = seasons.some(
         (s) => s.series.toLowerCase() === seriesName.toLowerCase() && Number(s.number) === seasonNum
       );
@@ -653,8 +843,27 @@
 
       saveSeasons(seasons);
       document.getElementById('newSeasonSub').value = '';
-      showAlert(`Temporada ${seasonNum} de "${seriesName}" criada com sucesso!`, 'success');
+      showAlert(`Temporada ${seasonNum} de "${seriesName}" criada!`, 'success');
       render();
+    }
+
+    function toggleSpecialPanel(seasonId) {
+      const checked = document.getElementById(`ep-spec-${seasonId}`).checked;
+      const panel = document.getElementById(`spec-panel-${seasonId}`);
+      const tagInput = document.getElementById(`ep-tag-${seasonId}`);
+      panel.classList.toggle('open', checked);
+      if (checked && !tagInput.value.trim()) {
+        tagInput.value = 'ESPECIAL • PARTE 1';
+      }
+    }
+
+    function applySpecialPreset(seasonId, preset) {
+      const specEl = document.getElementById(`ep-spec-${seasonId}`);
+      const tagEl = document.getElementById(`ep-tag-${seasonId}`);
+      specEl.checked = true;
+      document.getElementById(`spec-panel-${seasonId}`).classList.add('open');
+      tagEl.value = preset;
+      tagEl.focus();
     }
 
     function toggleAired(seasonId) {
@@ -707,7 +916,7 @@
       const epNum = Number(numEl.value);
       const title = titleEl.value.trim();
       const isSpecial = specEl.checked;
-      const specialLabel = tagEl.value.trim() || 'ESPECIAL';
+      const specialLabel = isSpecial ? (tagEl.value.trim() || 'ESPECIAL') : '';
 
       if (!epNum || epNum < 1 || !title) {
         alert('Preenche o número e o título do episódio.');
@@ -728,10 +937,31 @@
         number: epNum,
         title,
         isSpecial,
-        specialLabel: isSpecial ? specialLabel : ''
+        specialLabel
       });
 
       s.episodes.sort((a, b) => Number(a.number) - Number(b.number));
+      saveSeasons(seasons);
+      render();
+    }
+
+    function toggleEpisodeSpecial(seasonId, epId) {
+      const seasons = loadSeasons();
+      const s = seasons.find((item) => item.id === seasonId);
+      if (!s) return;
+      const ep = s.episodes.find((e) => e.id === epId);
+      if (!ep) return;
+
+      if (!ep.isSpecial) {
+        const label = prompt('Etiqueta do especial (ex: ESPECIAL • PARTE 1, ESPECIAL • PARTE 2):', 'ESPECIAL • PARTE 1');
+        if (label === null) return;
+        ep.isSpecial = true;
+        ep.specialLabel = label.trim() || 'ESPECIAL';
+      } else {
+        ep.isSpecial = false;
+        ep.specialLabel = '';
+      }
+
       saveSeasons(seasons);
       render();
     }
@@ -798,19 +1028,23 @@
       const seasons = loadSeasons();
       const seriesNames = [...new Set(seasons.map((s) => s.series))].sort((a, b) => a.localeCompare(b, 'pt'));
 
-      // Sugestões no input de nova temporada
+      const totalEps = seasons.reduce((acc, s) => acc + s.episodes.length, 0);
+      const totalSpecials = seasons.reduce((acc, s) => acc + s.episodes.filter((e) => e.isSpecial).length, 0);
+
+      document.getElementById('statSeries').textContent = seriesNames.length;
+      document.getElementById('statSeasons').textContent = seasons.length;
+      document.getElementById('statEpisodes').textContent = totalEps;
+      document.getElementById('statSpecials').textContent = totalSpecials;
+
       document.getElementById('seriesSuggestions').innerHTML = seriesNames
         .map((n) => `<option value="${escapeHtml(n)}"></option>`)
         .join('');
 
-      // Se o filtro ativo foi apagado, volta para ALL
       if (activeSeriesFilter !== 'ALL' && !seriesNames.includes(activeSeriesFilter)) {
         activeSeriesFilter = 'ALL';
       }
 
-      // Pills de filtro por série
-      const pillsEl = document.getElementById('seriesFilterPills');
-      pillsEl.innerHTML =
+      document.getElementById('seriesFilterPills').innerHTML =
         `<button class="series-pill ${activeSeriesFilter === 'ALL' ? 'active' : ''}" onclick="setSeriesFilter('ALL')">Todas as Séries (${seriesNames.length})</button>` +
         seriesNames.map((name) => `
           <button class="series-pill ${activeSeriesFilter === name ? 'active' : ''}" onclick="setSeriesFilter('${escapeHtml(name).replace(/'/g, "\\'")}')">
@@ -818,7 +1052,6 @@
           </button>
         `).join('');
 
-      const totalEps = seasons.reduce((acc, s) => acc + s.episodes.length, 0);
       document.getElementById('dbCounter').textContent =
         `${seasons.length} ${seasons.length === 1 ? 'temporada' : 'temporadas'} • ${totalEps} ${totalEps === 1 ? 'episódio' : 'episódios'}`;
 
@@ -847,15 +1080,20 @@
               <tr class="${ep.isSpecial ? 'special-row' : ''}">
                 <td><span class="ep-badge">EP${String(ep.number).padStart(2, '0')}</span></td>
                 <td>
-                  ${escapeHtml(ep.title)}
+                  <strong>${escapeHtml(ep.title)}</strong>
                   ${ep.isSpecial ? `<span class="special-pill">✨ ${escapeHtml(ep.specialLabel || 'ESPECIAL')}</span>` : ''}
                 </td>
-                <td style="text-align:right;">
+                <td style="text-align:right;white-space:nowrap;">
+                  <button class="btn btn-sm" onclick="toggleEpisodeSpecial('${s.id}', '${ep.id}')">${ep.isSpecial ? '✏️ Especial' : '✨ Especial'}</button>
                   <button class="btn btn-danger btn-sm" onclick="deleteEpisode('${s.id}', '${ep.id}')">Apagar</button>
                 </td>
               </tr>
             `).join('')
           : `<tr><td colspan="3" style="text-align:center;color:var(--text-dim);padding:18px;">Sem episódios ainda.</td></tr>`;
+
+        const presetButtons = SPECIAL_PRESETS.map((p) =>
+          `<button type="button" class="preset-chip" onclick="applySpecialPreset('${s.id}', '${p}')">${p}</button>`
+        ).join('');
 
         return `
           <article class="season-card ${s.aired ? 'aired' : ''}">
@@ -878,23 +1116,30 @@
               <table>
                 <thead>
                   <tr>
-                    <th style="width:100px;">Nº</th>
+                    <th style="width:110px;">Nº</th>
                     <th>Título do Episódio</th>
-                    <th style="width:110px;text-align:right;">Ação</th>
+                    <th style="width:180px;text-align:right;">Ações</th>
                   </tr>
                 </thead>
                 <tbody>${rows}</tbody>
               </table>
             </div>
 
-            <div class="add-ep-bar">
-              <input id="ep-num-${s.id}" type="number" min="1" value="${nextEpNum}" placeholder="Nº" />
-              <input id="ep-title-${s.id}" type="text" placeholder="Título do episódio..." />
-              <label class="check-inline">
-                <input id="ep-spec-${s.id}" type="checkbox" /> Especial?
-              </label>
-              <input id="ep-tag-${s.id}" type="text" placeholder="Tag (ex: PARTE 1)" />
-              <button class="btn btn-accent btn-sm" onclick="addEpisode('${s.id}')">+ Adicionar Ep</button>
+            <div class="add-ep-box">
+              <div class="add-ep-main">
+                <input id="ep-num-${s.id}" type="number" min="1" value="${nextEpNum}" placeholder="Nº" />
+                <input id="ep-title-${s.id}" type="text" placeholder="Título do episódio..." />
+                <label class="check-special">
+                  <input id="ep-spec-${s.id}" type="checkbox" onchange="toggleSpecialPanel('${s.id}')" />
+                  ✨ Episódio Especial
+                </label>
+                <button class="btn btn-accent btn-sm" style="padding:10px 14px;" onclick="addEpisode('${s.id}')">+ Adicionar Ep</button>
+              </div>
+
+              <div id="spec-panel-${s.id}" class="special-panel">
+                <div class="preset-chips">${presetButtons}</div>
+                <input id="ep-tag-${s.id}" type="text" placeholder="Etiqueta personalizada (ex: ESPECIAL • PARTE 1)" />
+              </div>
             </div>
           </article>
         `;
