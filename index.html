@@ -1,1160 +1,907 @@
 <!DOCTYPE html>
-<html lang="pt-PT" class="dark">
+<html lang="pt-PT">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Base de Dados Oficial • Série RP Hub (Gloob • TFOU • Disney)</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        gloob: '#ff0055',
-                        tfou: '#00d2ff',
-                        disney: '#7000ff',
-                        darkbg: '#070913',
-                        cardbg: '#0f1322'
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'shimmer': 'shimmer 2.5s linear infinite',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(16px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base de Dados — Série RP Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #07090f;
+      --bg-card: rgba(16, 22, 36, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #070913;
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(255, 0, 85, 0.07) 0%, transparent 35%),
-                radial-gradient(circle at 85% 25%, rgba(0, 210, 255, 0.07) 0%, transparent 35%),
-                radial-gradient(circle at 50% 85%, rgba(112, 0, 255, 0.08) 0%, transparent 45%);
-            background-attachment: fixed;
-        }
+      --accent-primary: #8b5cf6;
+      --accent-secondary: #ec4899;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.45);
+      --gold: #fbbf24;
+      --gold-bg: rgba(251, 191, 36, 0.14);
+      --gold-border: rgba(251, 191, 36, 0.45);
+      --danger: #ef4444;
 
-        h1, h2, h3, .font-display {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --transition: all 0.22s ease;
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #070913; }
-        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 6px; }
-        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Mobile Input Optimization (No iOS Zoom & Big Touch Targets) */
-        input, select, textarea {
-            font-size: 16px !important;
-            min-height: 48px;
-            color-scheme: dark;
-        }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.12), transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.1), transparent 42%),
+        var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
 
-        /* Special Episode Row Styling */
-        .special-episode-row {
-            background: linear-gradient(90deg, rgba(245, 158, 11, 0.12) 0%, rgba(236, 72, 153, 0.08) 50%, rgba(15, 19, 34, 0.4) 100%);
-            border-left: 4px solid #f59e0b;
-            position: relative;
-        }
-        .special-episode-row:hover {
-            background: linear-gradient(90deg, rgba(245, 158, 11, 0.18) 0%, rgba(236, 72, 153, 0.13) 50%, rgba(30, 41, 59, 0.5) 100%);
-        }
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 9, 15, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+    }
 
-        /* Shimmer effect for Special Badge */
-        .badge-shimmer {
-            background: linear-gradient(90deg, #f59e0b 0%, #ec4899 50%, #f59e0b 100%);
-            background-size: 200% auto;
-            animation: shimmer 3s linear infinite;
-        }
+    .nav-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-        /* Premiered Season Glow */
-        .season-premiered-glow {
-            box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.15);
-            border-color: rgba(16, 185, 129, 0.35);
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
 
-        /* Modal Backdrop Blur Transition */
-        .modal-backdrop {
-            backdrop-filter: blur(8px);
-            transition: opacity 0.25s ease;
-        }
-        .modal-content {
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
-        }
-    </style>
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: grid;
+      place-items: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(236, 72, 153, 0.22));
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 28px 22px 70px;
+    }
+
+    .hero-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #fff 20%, #cbd5e1 65%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-top: 4px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Botões */
+    .btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 9px;
+    }
+
+    /* Filtro de Séries */
+    .series-filter-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .series-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .series-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .series-pill:hover { color: #fff; background: rgba(255, 255, 255, 0.09); }
+    .series-pill.active {
+      color: #fff;
+      background: rgba(139, 92, 246, 0.25);
+      border-color: rgba(167, 139, 250, 0.55);
+    }
+
+    /* Formulários */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 1.2fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 820px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: rgba(9, 13, 22, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    /* Alert Toast */
+    .alert-box {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .alert-box.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    .alert-box.success {
+      display: block;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    /* Cards de Temporada */
+    .seasons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .season-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .season-card.aired {
+      border-color: var(--emerald-border);
+      box-shadow: 0 18px 42px rgba(16, 185, 129, 0.12);
+    }
+
+    .season-header {
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .series-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.2);
+      color: #c4b5fd;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      margin-bottom: 4px;
+    }
+
+    .season-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .season-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .season-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-toggle {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .status-toggle.aired {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    /* Tabela de Episódios */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    td {
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    tr.special-row {
+      background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), transparent 65%);
+      border-left: 4px solid var(--gold);
+    }
+
+    .ep-badge {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .special-pill {
+      display: inline-flex;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+    }
+
+    .add-ep-bar {
+      padding: 14px 18px;
+      background: rgba(8, 12, 22, 0.6);
+      display: grid;
+      grid-template-columns: 0.55fr 1.6fr auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .add-ep-bar { grid-template-columns: 1fr; }
+    }
+
+    .add-ep-bar input[type="text"],
+    .add-ep-bar input[type="number"] {
+      background: rgba(16, 22, 36, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      width: 100%;
+    }
+
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-xl);
+    }
+  </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col selection:bg-pink-500/30 selection:text-pink-200">
-
-    <!-- ==================== MULTI-PAGE TOP NAVBAR ==================== -->
-    <header class="sticky top-0 z-40 bg-[#070913]/85 backdrop-blur-xl border-b border-slate-800/80 shadow-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                
-                <!-- Brand / Logo -->
-                <a href="index.html" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-pink-600 via-purple-600 to-cyan-500 p-[2px] shadow-lg group-hover:scale-105 transition-transform">
-                        <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-                            <i class="fa-solid fa-clapperboard text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-cyan-400 text-lg"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white">SÉRIE RP HUB</span>
-                            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">v2.0</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 hidden sm:block">Gloob • TFOU • Disney Channel</p>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation Links (Multi-Page Architecture) -->
-                <nav class="hidden lg:flex items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-800">
-                    <!-- Active Page: index.html -->
-                    <a href="index.html" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md flex items-center gap-2 transition">
-                        <i class="fa-solid fa-database"></i> Base de Dados
-                    </a>
-                    <!-- Future Page 2: estreias.html -->
-                    <a href="estreias.html" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 flex items-center gap-2 transition">
-                        <i class="fa-solid fa-globe text-amber-400"></i> Estreias Mundiais
-                    </a>
-                    <!-- Future Page 3: calendario.html -->
-                    <a href="calendario.html" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 flex items-center gap-2 transition">
-                        <i class="fa-regular fa-calendar-days text-cyan-400"></i> Calendário
-                    </a>
-                    <!-- Future Page 4: emissoras.html -->
-                    <a href="emissoras.html" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/80 flex items-center gap-2 transition">
-                        <i class="fa-solid fa-tv text-pink-400"></i> Emissoras
-                    </a>
-                </nav>
-
-                <!-- Backup / JSON Tools & Mobile Menu Button -->
-                <div class="flex items-center gap-2">
-                    <button onclick="exportDatabase()" title="Fazer Backup JSON" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-semibold flex items-center gap-2 transition">
-                        <i class="fa-solid fa-download text-indigo-400"></i>
-                        <span class="hidden md:inline">Backup</span>
-                    </button>
-                    <label title="Restaurar Backup JSON" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-800 text-xs font-semibold flex items-center gap-2 cursor-pointer transition">
-                        <i class="fa-solid fa-upload text-emerald-400"></i>
-                        <span class="hidden md:inline">Importar</span>
-                        <input type="file" id="importInput" accept=".json" onchange="importDatabase(event)" class="hidden">
-                    </label>
-                    <!-- Mobile Nav Drawer Toggle -->
-                    <button onclick="toggleMobileNav()" class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:bg-slate-800">
-                        <i class="fa-solid fa-bars text-base"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Mobile Navigation Bar (Collapsible) -->
-            <div id="mobileNavDrawer" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800/80 animate-fade-in-up">
-                <div class="grid grid-cols-2 gap-2">
-                    <a href="index.html" class="p-3 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center gap-2">
-                        <i class="fa-solid fa-database"></i> Base de Dados
-                    </a>
-                    <a href="estreias.html" class="p-3 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-globe text-amber-400"></i> Estreias Mundiais
-                    </a>
-                    <a href="calendario.html" class="p-3 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-2">
-                        <i class="fa-regular fa-calendar-days text-cyan-400"></i> Calendário
-                    </a>
-                    <a href="emissoras.html" class="p-3 rounded-xl text-xs font-semibold bg-slate-900 text-slate-300 border border-slate-800 flex items-center gap-2">
-                        <i class="fa-solid fa-tv text-pink-400"></i> Emissoras
-                    </a>
-                </div>
-            </div>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">RP</div>
+        <div class="brand-text">
+          <strong>SÉRIE RP HUB</strong>
+          <span>Base de Dados Multi-Séries</span>
         </div>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link active" href="index.html">🗂️ Temporadas & Eps</a>
+        <a class="nav-link" href="estreias.html">🎬 Marcar Estreias</a>
+        <a class="nav-link" href="calendario.html">📅 Calendário</a>
+        <a class="nav-link" href="emissoras.html">📺 Emissoras</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero-bar">
+      <div>
+        <h1 class="hero-title">Temporadas & Episódios</h1>
+        <p class="hero-sub">Agora podes criar várias séries diferentes e ter a Temporada 1 em cada uma sem perder nenhum dado antigo.</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" onclick="exportBackup()">💾 Exportar Backup</button>
+        <label class="btn" style="cursor:pointer;">
+          📂 Importar Backup
+          <input type="file" accept=".json" hidden onchange="importBackup(event)" />
+        </label>
+      </div>
     </header>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-
-        <!-- Hero / Page Header & Global Stats -->
-        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-[#11162b] to-slate-900 border border-slate-800/90 p-6 sm:p-8 shadow-2xl">
-            <div class="absolute -right-16 -top-16 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
-            <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-pink-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="space-y-2 max-w-2xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-bold">
-                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-ping"></span>
-                        Catálogo Oficial da Série
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
-                        Base de Dados de <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-cyan-400">Temporadas & Episódios</span>
-                    </h1>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Cria as tabelas de cada temporada, define quais já estrearam e destaca os episódios especiais (Parte 1, Parte 2, Finais Duplos). Tudo fica guardado automaticamente para usares nas páginas de <strong>Estreias Mundiais</strong> e <strong>Calendário</strong>.
-                    </p>
-                </div>
-
-                <!-- Primary Action Buttons -->
-                <div class="flex flex-wrap items-center gap-3">
-                    <button onclick="openSeasonModal()" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 hover:brightness-110 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2.5 transition-all cursor-pointer">
-                        <i class="fa-solid fa-folder-plus text-base"></i>
-                        Nova Temporada
-                    </button>
-                    <button id="headerAddEpBtn" onclick="openEpisodeModal()" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-100 border border-slate-700 font-bold text-sm shadow-lg flex items-center justify-center gap-2.5 transition-all cursor-pointer">
-                        <i class="fa-solid fa-plus text-cyan-400"></i>
-                        Adicionar Episódio
-                    </button>
-                </div>
-            </div>
-
-            <!-- Quick Overview Counters -->
-            <div class="relative grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-slate-800/80">
-                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-4">
-                    <div class="text-xs text-slate-400 font-medium flex items-center gap-2">
-                        <i class="fa-solid fa-layer-group text-indigo-400"></i> Temporadas
-                    </div>
-                    <div id="statTotalSeasons" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
-                </div>
-                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-4">
-                    <div class="text-xs text-slate-400 font-medium flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-emerald-400"></i> Estreadas
-                    </div>
-                    <div id="statPremieredSeasons" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">0</div>
-                </div>
-                <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-4">
-                    <div class="text-xs text-slate-400 font-medium flex items-center gap-2">
-                        <i class="fa-solid fa-film text-cyan-400"></i> Total Episódios
-                    </div>
-                    <div id="statTotalEpisodes" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</div>
-                </div>
-                <div class="bg-slate-950/60 border border-amber-500/20 rounded-2xl p-4">
-                    <div class="text-xs text-amber-300/90 font-medium flex items-center gap-2">
-                        <i class="fa-solid fa-star text-amber-400"></i> Especiais (Pt.1/Pt.2)
-                    </div>
-                    <div id="statSpecialEpisodes" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">0</div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Search & Filter Toolbar -->
-        <section id="filterToolbar" class="hidden flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/70 border border-slate-800 p-4 rounded-2xl">
-            <div class="relative flex-1">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                <input type="text" id="searchInput" oninput="renderSeasons()" placeholder="Pesquisar episódio por nome, número ou etiqueta especial..." 
-                    class="w-full bg-slate-950 border border-slate-800 focus:border-indigo-500 rounded-xl pl-11 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 outline-none transition">
-            </div>
-            <div class="flex items-center gap-2">
-                <button id="filterSpecialsBtn" onclick="toggleSpecialsFilter()" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 hover:border-amber-500/50 text-xs font-bold text-slate-300 flex items-center justify-center gap-2 transition cursor-pointer">
-                    <i class="fa-solid fa-star text-amber-400"></i>
-                    <span>Só Especiais</span>
-                </button>
-                <button onclick="openResetConfirmModal()" title="Limpar Base de Dados" class="px-4 py-3 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 border border-rose-800/40 text-xs font-bold text-rose-300 flex items-center justify-center gap-2 transition cursor-pointer">
-                    <i class="fa-solid fa-trash-can"></i>
-                    <span class="hidden md:inline">Limpar Tudo</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- ==================== SEASONS CONTAINER ==================== -->
-        <div id="seasonsContainer" class="space-y-8">
-            <!-- Dynamic Season Tables injected here -->
+    <!-- Nova Temporada -->
+    <section class="panel-card">
+      <h2 class="panel-title">➕ Criar Nova Temporada</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="newSeriesName">Nome da Série</label>
+          <input id="newSeriesName" list="seriesSuggestions" placeholder="Ex: Miraculous, Furtive Fox..." />
+          <datalist id="seriesSuggestions"></datalist>
         </div>
-
-        <!-- ==================== EMPTY STATE (INITIAL 100% CLEAN) ==================== -->
-        <section id="emptyDatabaseState" class="bg-slate-900/60 border-2 border-dashed border-slate-800 rounded-3xl p-10 sm:p-16 text-center animate-fade-in-up">
-            <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-indigo-600/20 to-pink-600/20 border border-indigo-500/30 flex items-center justify-center mb-6 shadow-inner">
-                <i class="fa-solid fa-clapperboard text-3xl text-indigo-400"></i>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">A tua Base de Dados está pronta!</h2>
-            <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-8 leading-relaxed">
-                Ainda não criaste nenhuma temporada. Começa por criar a <strong>Temporada 1</strong> para organizar a lista oficial de episódios e marcar os teus especiais.
-            </p>
-            <button onclick="openSeasonModal()" class="px-6 py-4 rounded-2xl bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 hover:brightness-110 text-white font-bold text-sm shadow-xl shadow-purple-600/25 inline-flex items-center gap-2.5 transition transform hover:-translate-y-0.5 cursor-pointer">
-                <i class="fa-solid fa-folder-plus"></i> Criar Temporada 1
-            </button>
-        </section>
-
-        <!-- Bottom Navigation Next-Step Banner -->
-        <section class="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/20 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3 text-center sm:text-left">
-                <div class="hidden sm:flex w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-500/30 items-center justify-center text-amber-400">
-                    <i class="fa-solid fa-rocket text-lg"></i>
-                </div>
-                <div>
-                    <h3 class="text-sm font-bold text-white">Já tens os episódios organizados?</h3>
-                    <p class="text-xs text-slate-400">Avança para o painel de lançamentos para agendar datas no Gloob, TFOU e Disney Channel.</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2.5 w-full sm:w-auto">
-                <a href="estreias.html" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-globe"></i> Ir para Estreias
-                </a>
-                <a href="calendario.html" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/40 text-xs font-bold flex items-center justify-center gap-2 transition">
-                    <i class="fa-regular fa-calendar"></i> Ver Calendário
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-[#05070f] py-6 mt-12">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <p><strong>Série RP Hub</strong> • Base de Dados Central (Gloob • TFOU • Disney Channel)</p>
-            <p>Guardado localmente no teu dispositivo</p>
+        <div class="field">
+          <label for="newSeasonNum">Nº Temporada</label>
+          <input id="newSeasonNum" type="number" min="1" value="1" />
         </div>
-    </footer>
-
-    <!-- ==================== MODAL 1: CREATE / EDIT SEASON ==================== -->
-    <div id="seasonModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 modal-backdrop">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl modal-content">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center">
-                        <i class="fa-solid fa-folder-plus"></i>
-                    </div>
-                    <h3 id="seasonModalTitle" class="font-bold text-lg text-white">Nova Temporada</h3>
-                </div>
-                <button onclick="closeSeasonModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="seasonForm" onsubmit="handleSeasonSubmit(event)" class="space-y-4 mt-5">
-                <input type="hidden" id="editSeasonId">
-                
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Número da Temporada <span class="text-rose-500">*</span>
-                    </label>
-                    <input type="number" id="seasonNumberInput" min="1" max="99" required placeholder="Ex: 1"
-                        class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl px-4 py-2.5 text-white outline-none transition">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Subtítulo / Arco da Temporada (Opcional)
-                    </label>
-                    <input type="text" id="seasonTitleInput" placeholder="Ex: O Despertar dos Heróis"
-                        class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 outline-none transition">
-                </div>
-
-                <!-- Switch: Temporada Estreada -->
-                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between gap-3">
-                    <div>
-                        <span class="block text-sm font-bold text-slate-200">Temporada Estreada?</span>
-                        <span class="text-xs text-slate-400">Marca se esta temporada já começou a ser exibida.</span>
-                    </div>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="seasonPremieredInput" class="sr-only peer">
-                        <div class="w-12 h-7 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                    </label>
-                </div>
-
-                <div class="flex items-center gap-3 pt-3">
-                    <button type="button" onclick="closeSeasonModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:brightness-110 text-white font-bold text-sm shadow-lg transition">
-                        Guardar Temporada
-                    </button>
-                </div>
-            </form>
+        <div class="field">
+          <label for="newSeasonSub">Subtítulo / Arco (opcional)</label>
+          <input id="newSeasonSub" placeholder="Ex: Arco das Sombras" />
         </div>
-    </div>
+        <button class="btn btn-accent" onclick="createSeason()">Criar Tabela</button>
+      </div>
+      <div id="formAlert" class="alert-box"></div>
+    </section>
 
-    <!-- ==================== MODAL 2: ADD / EDIT EPISODE ==================== -->
-    <div id="episodeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 modal-backdrop overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl modal-content my-auto">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
-                        <i class="fa-solid fa-film"></i>
-                    </div>
-                    <h3 id="episodeModalTitle" class="font-bold text-lg text-white">Adicionar Episódio</h3>
-                </div>
-                <button onclick="closeEpisodeModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+    <!-- Filtro por Série -->
+    <section class="series-filter-bar">
+      <div class="series-pills" id="seriesFilterPills"></div>
+      <span id="dbCounter" style="font-size:0.82rem;color:var(--text-muted);font-weight:700;"></span>
+    </section>
 
-            <form id="episodeForm" onsubmit="handleEpisodeSubmit(event)" class="space-y-4 mt-5">
-                <input type="hidden" id="editEpisodeId">
+    <!-- Lista de Tabelas de Temporadas -->
+    <section id="seasonsContainer" class="seasons-list"></section>
+  </main>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <!-- Select Season -->
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                            Temporada <span class="text-rose-500">*</span>
-                        </label>
-                        <select id="epSeasonSelect" required class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-white outline-none transition">
-                            <!-- Populated dynamically -->
-                        </select>
-                    </div>
+  <script>
+    const STORAGE_KEY = 'series_rp_seasons_db_v1';
+    const DEFAULT_SERIES_NAME = 'Série Principal';
 
-                    <!-- Episode Number -->
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                            Nº do Episódio <span class="text-rose-500">*</span>
-                        </label>
-                        <input type="number" id="epNumberInput" min="1" max="999" required placeholder="Ex: 1"
-                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-white outline-none transition">
-                    </div>
-                </div>
+    let activeSeriesFilter = 'ALL';
 
-                <!-- Episode Title -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Título do Episódio <span class="text-rose-500">*</span>
-                    </label>
-                    <input type="text" id="epTitleInput" required placeholder="Ex: A Batalha Final - Parte 1"
-                        class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 outline-none transition">
-                </div>
+    function loadSeasons() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        const list = Array.isArray(parsed) ? parsed : (parsed.seasons || []);
 
-                <!-- SPECIAL EPISODE TOGGLE CARD -->
-                <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-pink-500/10 to-slate-950 border border-amber-500/30 space-y-3">
-                    <div class="flex items-center justify-between gap-3">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
-                                <i class="fa-solid fa-star"></i>
-                            </span>
-                            <div>
-                                <span class="block text-sm font-bold text-amber-300">Episódio Especial?</span>
-                                <span class="text-[11px] text-slate-400">Destaca Parte 1, Parte 2, Especiais ou Finais Duplos</span>
-                            </div>
-                        </div>
-                        <label class="relative inline-flex items-center cursor-pointer">
-                            <input type="checkbox" id="epIsSpecialInput" onchange="toggleSpecialTagField()" class="sr-only peer">
-                            <div class="w-12 h-7 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
-                        </label>
-                    </div>
-
-                    <!-- Extra field shown when Special is checked -->
-                    <div id="specialTagContainer" class="hidden pt-2 border-t border-amber-500/20 space-y-2 animate-fade-in-up">
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                            Etiqueta do Especial
-                        </label>
-                        <input type="text" id="epSpecialLabelInput" placeholder="Ex: ESPECIAL • PARTE 1"
-                            class="w-full bg-slate-950 border border-amber-500/40 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-amber-200 placeholder-slate-600 outline-none">
-                        <!-- Quick Preset Pills -->
-                        <div class="flex flex-wrap gap-1.5 pt-1">
-                            <button type="button" onclick="setSpecialPreset('ESPECIAL • PARTE 1')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition">Parte 1</button>
-                            <button type="button" onclick="setSpecialPreset('ESPECIAL • PARTE 2')" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 text-[11px] font-semibold border border-amber-500/30 transition">Parte 2</button>
-                            <button type="button" onclick="setSpecialPreset('FINAL DE TEMPORADA')" class="px-2.5 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500/30 text-pink-300 text-[11px] font-semibold border border-pink-500/30 transition">Final de Temporada</button>
-                            <button type="button" onclick="setSpecialPreset('ESPECIAL DUPLO')" class="px-2.5 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/30 text-purple-300 text-[11px] font-semibold border border-purple-500/30 transition">Especial Duplo</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Synopsis / Notes -->
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                        Sinopse / Notas RP (Opcional)
-                    </label>
-                    <textarea id="epSynopsisInput" rows="2" placeholder="Breve resumo do que acontece neste episódio..."
-                        class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none transition resize-none"></textarea>
-                </div>
-
-                <div class="flex items-center gap-3 pt-2">
-                    <button type="button" onclick="closeEpisodeModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition">
-                        Cancelar
-                    </button>
-                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:brightness-110 text-white font-bold text-sm shadow-lg transition">
-                        Guardar Episódio
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ==================== MODAL 3: CUSTOM CONFIRMATION MODAL (NO NATIVE CONFIRM) ==================== -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 modal-backdrop">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl modal-content text-center">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/15 text-rose-400 border border-rose-500/30 flex items-center justify-center mb-4">
-                <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
-            </div>
-            <h3 id="confirmModalTitle" class="font-bold text-lg text-white mb-2">Tens a certeza?</h3>
-            <p id="confirmModalText" class="text-xs sm:text-sm text-slate-400 mb-6">Esta ação não pode ser desfeita.</p>
-            <div class="flex items-center gap-3">
-                <button onclick="closeConfirmModal()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm transition">
-                    Cancelar
-                </button>
-                <button id="confirmModalActionBtn" class="flex-1 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg transition">
-                    Eliminar
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification Container -->
-    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full px-4 pointer-events-none"></div>
-
-    <!-- ==================== APPLICATION LOGIC ==================== -->
-    <script>
-        // Shared localStorage key across all pages of the RP Hub
-        const DB_STORAGE_KEY = 'series_rp_seasons_db_v1';
-
-        let seasonsDB = [];
-        let filterOnlySpecials = false;
-        let pendingConfirmCallback = null;
-
-        // Initialize on load
-        document.addEventListener('DOMContentLoaded', () => {
-            loadDatabase();
-            renderSeasons();
+        // Migração segura: preserva tudo o que já existia e adiciona o campo `series`
+        let migrated = false;
+        const normalized = list.map((s, idx) => {
+          const hasSeries = Boolean(s.series && String(s.series).trim());
+          if (!hasSeries) migrated = true;
+          return {
+            id: s.id || `season-${Date.now()}-${idx}`,
+            series: hasSeries ? String(s.series).trim() : DEFAULT_SERIES_NAME,
+            number: Number(s.number || s.seasonNumber || idx + 1),
+            subtitle: s.subtitle || '',
+            aired: Boolean(s.aired),
+            episodes: Array.isArray(s.episodes) ? s.episodes : []
+          };
         });
 
-        /* -------------------- STORAGE & BACKUP -------------------- */
-        function loadDatabase() {
-            try {
-                const raw = localStorage.getItem(DB_STORAGE_KEY);
-                seasonsDB = raw ? JSON.parse(raw) : [];
-            } catch (err) {
-                console.error('Erro ao ler localStorage:', err);
-                seasonsDB = [];
+        if (migrated) saveSeasons(normalized);
+        return normalized;
+      } catch (err) {
+        console.error('Erro ao carregar localStorage:', err);
+        return [];
+      }
+    }
+
+    function saveSeasons(seasons) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seasons));
+    }
+
+    function showAlert(msg, type = 'error') {
+      const box = document.getElementById('formAlert');
+      box.textContent = msg;
+      box.className = `alert-box ${type}`;
+      setTimeout(() => { box.className = 'alert-box'; }, 4000);
+    }
+
+    function createSeason() {
+      const seriesName = document.getElementById('newSeriesName').value.trim() || DEFAULT_SERIES_NAME;
+      const seasonNum = Number(document.getElementById('newSeasonNum').value);
+      const subtitle = document.getElementById('newSeasonSub').value.trim();
+
+      if (!seasonNum || seasonNum < 1) {
+        showAlert('Coloca um número de temporada válido.');
+        return;
+      }
+
+      const seasons = loadSeasons();
+
+      // Só bloqueia se for a MESMA série E o MESMO número de temporada
+      const exists = seasons.some(
+        (s) => s.series.toLowerCase() === seriesName.toLowerCase() && Number(s.number) === seasonNum
+      );
+
+      if (exists) {
+        showAlert(`A série "${seriesName}" já tem uma Temporada ${seasonNum}.`);
+        return;
+      }
+
+      seasons.push({
+        id: `season-${Date.now()}`,
+        series: seriesName,
+        number: seasonNum,
+        subtitle,
+        aired: false,
+        episodes: []
+      });
+
+      seasons.sort((a, b) => {
+        const cmp = a.series.localeCompare(b.series, 'pt');
+        return cmp !== 0 ? cmp : a.number - b.number;
+      });
+
+      saveSeasons(seasons);
+      document.getElementById('newSeasonSub').value = '';
+      showAlert(`Temporada ${seasonNum} de "${seriesName}" criada com sucesso!`, 'success');
+      render();
+    }
+
+    function toggleAired(seasonId) {
+      const seasons = loadSeasons();
+      const s = seasons.find((item) => item.id === seasonId);
+      if (!s) return;
+      s.aired = !s.aired;
+      saveSeasons(seasons);
+      render();
+    }
+
+    function renameSeasonSeries(seasonId) {
+      const seasons = loadSeasons();
+      const s = seasons.find((item) => item.id === seasonId);
+      if (!s) return;
+      const novoNome = prompt(`Novo nome da série para esta Temporada ${s.number}:`, s.series);
+      if (!novoNome || !novoNome.trim()) return;
+
+      const clean = novoNome.trim();
+      const duplicate = seasons.some(
+        (item) => item.id !== seasonId &&
+                  item.series.toLowerCase() === clean.toLowerCase() &&
+                  Number(item.number) === Number(s.number)
+      );
+      if (duplicate) {
+        alert(`Já existe uma Temporada ${s.number} em "${clean}".`);
+        return;
+      }
+
+      s.series = clean;
+      saveSeasons(seasons);
+      render();
+    }
+
+    function deleteSeason(seasonId) {
+      const seasons = loadSeasons();
+      const s = seasons.find((item) => item.id === seasonId);
+      if (!s) return;
+      if (!confirm(`Apagar a Temporada ${s.number} de "${s.series}" e todos os episódios dela?`)) return;
+      saveSeasons(seasons.filter((item) => item.id !== seasonId));
+      render();
+    }
+
+    function addEpisode(seasonId) {
+      const numEl = document.getElementById(`ep-num-${seasonId}`);
+      const titleEl = document.getElementById(`ep-title-${seasonId}`);
+      const specEl = document.getElementById(`ep-spec-${seasonId}`);
+      const tagEl = document.getElementById(`ep-tag-${seasonId}`);
+
+      const epNum = Number(numEl.value);
+      const title = titleEl.value.trim();
+      const isSpecial = specEl.checked;
+      const specialLabel = tagEl.value.trim() || 'ESPECIAL';
+
+      if (!epNum || epNum < 1 || !title) {
+        alert('Preenche o número e o título do episódio.');
+        return;
+      }
+
+      const seasons = loadSeasons();
+      const s = seasons.find((item) => item.id === seasonId);
+      if (!s) return;
+
+      if (s.episodes.some((e) => Number(e.number) === epNum)) {
+        alert(`O Episódio ${epNum} já existe nesta temporada.`);
+        return;
+      }
+
+      s.episodes.push({
+        id: `ep-${Date.now()}-${epNum}`,
+        number: epNum,
+        title,
+        isSpecial,
+        specialLabel: isSpecial ? specialLabel : ''
+      });
+
+      s.episodes.sort((a, b) => Number(a.number) - Number(b.number));
+      saveSeasons(seasons);
+      render();
+    }
+
+    function deleteEpisode(seasonId, epId) {
+      const seasons = loadSeasons();
+      const s = seasons.find((item) => item.id === seasonId);
+      if (!s) return;
+      s.episodes = s.episodes.filter((e) => e.id !== epId);
+      saveSeasons(seasons);
+      render();
+    }
+
+    function setSeriesFilter(name) {
+      activeSeriesFilter = name;
+      render();
+    }
+
+    function exportBackup() {
+      const data = {
+        seasons: loadSeasons(),
+        broadcasts: JSON.parse(localStorage.getItem('series_rp_broadcasts_v1') || '[]')
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `backup-serie-rp-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed)) {
+            saveSeasons(parsed);
+          } else {
+            if (Array.isArray(parsed.seasons)) saveSeasons(parsed.seasons);
+            if (Array.isArray(parsed.broadcasts)) {
+              localStorage.setItem('series_rp_broadcasts_v1', JSON.stringify(parsed.broadcasts));
             }
+          }
+          showAlert('Backup importado com sucesso!', 'success');
+          render();
+        } catch {
+          showAlert('Ficheiro de backup inválido.');
         }
-
-        function saveDatabase() {
-            localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(seasonsDB));
-        }
-
-        function exportDatabase() {
-            if (seasonsDB.length === 0) {
-                showToast('A base de dados está vazia. Cria uma temporada primeiro!', 'warning');
-                return;
-            }
-            const blob = new Blob([JSON.stringify(seasonsDB, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `serie_rp_database_${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-            showToast('Backup JSON exportado com sucesso!', 'success');
-        }
-
-        function importDatabase(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (Array.isArray(parsed)) {
-                        seasonsDB = parsed;
-                        saveDatabase();
-                        renderSeasons();
-                        showToast('Base de dados restaurada com sucesso!', 'success');
-                    } else {
-                        showToast('Formato de ficheiro inválido.', 'error');
-                    }
-                } catch (err) {
-                    showToast('Erro ao processar ficheiro JSON.', 'error');
-                }
-                event.target.value = '';
-            };
-            reader.readAsText(file);
-        }
-
-        /* -------------------- MOBILE NAVBAR -------------------- */
-        function toggleMobileNav() {
-            const drawer = document.getElementById('mobileNavDrawer');
-            drawer.classList.toggle('hidden');
-        }
-
-        /* -------------------- SEASON CRUD & STATUS -------------------- */
-        function openSeasonModal(seasonId = null) {
-            const modal = document.getElementById('seasonModal');
-            const title = document.getElementById('seasonModalTitle');
-            const editIdInput = document.getElementById('editSeasonId');
-            const numInput = document.getElementById('seasonNumberInput');
-            const subInput = document.getElementById('seasonTitleInput');
-            const premInput = document.getElementById('seasonPremieredInput');
-
-            if (seasonId) {
-                const season = seasonsDB.find(s => s.id === seasonId);
-                if (!season) return;
-                title.textContent = `Editar Temporada ${season.number}`;
-                editIdInput.value = season.id;
-                numInput.value = season.number;
-                subInput.value = season.subtitle || '';
-                premInput.checked = !!season.isPremiered;
-            } else {
-                title.textContent = 'Criar Nova Temporada';
-                editIdInput.value = '';
-                // Suggest next season number automatically
-                const maxSeason = seasonsDB.reduce((max, s) => Math.max(max, s.number), 0);
-                numInput.value = maxSeason + 1;
-                subInput.value = '';
-                premInput.checked = false;
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeSeasonModal() {
-            const modal = document.getElementById('seasonModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function handleSeasonSubmit(e) {
-            e.preventDefault();
-            const editId = document.getElementById('editSeasonId').value;
-            const number = parseInt(document.getElementById('seasonNumberInput').value, 10);
-            const subtitle = document.getElementById('seasonTitleInput').value.trim();
-            const isPremiered = document.getElementById('seasonPremieredInput').checked;
-
-            if (!number || number < 1) {
-                showToast('Insere um número de temporada válido.', 'error');
-                return;
-            }
-
-            // Check duplicate season number
-            const duplicate = seasonsDB.find(s => s.number === number && s.id !== editId);
-            if (duplicate) {
-                showToast(`A Temporada ${number} já existe na base de dados!`, 'warning');
-                return;
-            }
-
-            if (editId) {
-                const index = seasonsDB.findIndex(s => s.id === editId);
-                if (index !== -1) {
-                    seasonsDB[index].number = number;
-                    seasonsDB[index].subtitle = subtitle;
-                    seasonsDB[index].isPremiered = isPremiered;
-                    showToast(`Temporada ${number} atualizada!`, 'success');
-                }
-            } else {
-                seasonsDB.push({
-                    id: 'season_' + Date.now(),
-                    number,
-                    subtitle,
-                    isPremiered,
-                    episodes: []
-                });
-                showToast(`Temporada ${number} criada com sucesso!`, 'success');
-            }
-
-            // Keep seasons sorted by number
-            seasonsDB.sort((a, b) => a.number - b.number);
-            saveDatabase();
-            renderSeasons();
-            closeSeasonModal();
-        }
-
-        function toggleSeasonPremiered(seasonId) {
-            const season = seasonsDB.find(s => s.id === seasonId);
-            if (!season) return;
-            season.isPremiered = !season.isPremiered;
-            saveDatabase();
-            renderSeasons();
-            if (season.isPremiered) {
-                showToast(`Temporada ${season.number} marcada como ESTREADA!`, 'success');
-            } else {
-                showToast(`Temporada ${season.number} alterada para Não Estreada.`, 'info');
-            }
-        }
-
-        function confirmDeleteSeason(seasonId) {
-            const season = seasonsDB.find(s => s.id === seasonId);
-            if (!season) return;
-            openConfirmModal(
-                `Eliminar Temporada ${season.number}?`,
-                `Todos os ${season.episodes.length} episódios desta temporada serão apagados permanentemente.`,
-                () => {
-                    seasonsDB = seasonsDB.filter(s => s.id !== seasonId);
-                    saveDatabase();
-                    renderSeasons();
-                    showToast(`Temporada ${season.number} eliminada.`, 'info');
-                }
-            );
-        }
-
-        /* -------------------- EPISODE CRUD & SPECIALS -------------------- */
-        function openEpisodeModal(preselectedSeasonId = null, editEpisodeId = null) {
-            if (seasonsDB.length === 0) {
-                showToast('Cria primeiro uma Temporada antes de adicionar episódios!', 'warning');
-                openSeasonModal();
-                return;
-            }
-
-            const modal = document.getElementById('episodeModal');
-            const modalTitle = document.getElementById('episodeModalTitle');
-            const seasonSelect = document.getElementById('epSeasonSelect');
-            const editEpInput = document.getElementById('editEpisodeId');
-            const epNumInput = document.getElementById('epNumberInput');
-            const epTitleInput = document.getElementById('epTitleInput');
-            const isSpecialInput = document.getElementById('epIsSpecialInput');
-            const specialLabelInput = document.getElementById('epSpecialLabelInput');
-            const synopsisInput = document.getElementById('epSynopsisInput');
-
-            // Populate season dropdown
-            seasonSelect.innerHTML = seasonsDB.map(s => 
-                `<option value="${s.id}">Temporada ${s.number}${s.subtitle ? ' — ' + escapeHtml(s.subtitle) : ''}</option>`
-            ).join('');
-
-            if (preselectedSeasonId) {
-                seasonSelect.value = preselectedSeasonId;
-            }
-
-            if (editEpisodeId && preselectedSeasonId) {
-                const season = seasonsDB.find(s => s.id === preselectedSeasonId);
-                const ep = season ? season.episodes.find(e => e.id === editEpisodeId) : null;
-                if (ep) {
-                    modalTitle.textContent = `Editar Episódio ${String(ep.number).padStart(2, '0')}`;
-                    editEpInput.value = ep.id;
-                    epNumInput.value = ep.number;
-                    epTitleInput.value = ep.title;
-                    isSpecialInput.checked = !!ep.isSpecial;
-                    specialLabelInput.value = ep.specialLabel || '';
-                    synopsisInput.value = ep.synopsis || '';
-                }
-            } else {
-                modalTitle.textContent = 'Adicionar Novo Episódio';
-                editEpInput.value = '';
-                const targetSeason = seasonsDB.find(s => s.id === seasonSelect.value) || seasonsDB[0];
-                const maxEp = targetSeason.episodes.reduce((max, ep) => Math.max(max, ep.number), 0);
-                epNumInput.value = maxEp + 1;
-                epTitleInput.value = '';
-                isSpecialInput.checked = false;
-                specialLabelInput.value = 'ESPECIAL • PARTE 1';
-                synopsisInput.value = '';
-            }
-
-            toggleSpecialTagField();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeEpisodeModal() {
-            const modal = document.getElementById('episodeModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function toggleSpecialTagField() {
-            const isChecked = document.getElementById('epIsSpecialInput').checked;
-            const container = document.getElementById('specialTagContainer');
-            if (isChecked) {
-                container.classList.remove('hidden');
-            } else {
-                container.classList.add('hidden');
-            }
-        }
-
-        function setSpecialPreset(label) {
-            document.getElementById('epSpecialLabelInput').value = label;
-        }
-
-        function handleEpisodeSubmit(e) {
-            e.preventDefault();
-            const targetSeasonId = document.getElementById('epSeasonSelect').value;
-            const editEpisodeId = document.getElementById('editEpisodeId').value;
-            const number = parseInt(document.getElementById('epNumberInput').value, 10);
-            const title = document.getElementById('epTitleInput').value.trim();
-            const isSpecial = document.getElementById('epIsSpecialInput').checked;
-            const specialLabel = isSpecial ? (document.getElementById('epSpecialLabelInput').value.trim() || 'ESPECIAL') : '';
-            const synopsis = document.getElementById('epSynopsisInput').value.trim();
-
-            const season = seasonsDB.find(s => s.id === targetSeasonId);
-            if (!season) return;
-
-            if (editEpisodeId) {
-                // Remove from old season if season changed
-                seasonsDB.forEach(s => {
-                    s.episodes = s.episodes.filter(ep => ep.id !== editEpisodeId);
-                });
-                season.episodes.push({
-                    id: editEpisodeId,
-                    number,
-                    title,
-                    isSpecial,
-                    specialLabel,
-                    synopsis
-                });
-                showToast(`Episódio ${String(number).padStart(2, '0')} atualizado!`, 'success');
-            } else {
-                season.episodes.push({
-                    id: 'ep_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
-                    number,
-                    title,
-                    isSpecial,
-                    specialLabel,
-                    synopsis
-                });
-                showToast(`EP${String(number).padStart(2, '0')} adicionado à Temporada ${season.number}!`, 'success');
-            }
-
-            // Sort episodes numerically inside the season
-            season.episodes.sort((a, b) => a.number - b.number);
-            saveDatabase();
-            renderSeasons();
-            closeEpisodeModal();
-        }
-
-        function toggleEpisodeSpecialQuick(seasonId, episodeId) {
-            const season = seasonsDB.find(s => s.id === seasonId);
-            if (!season) return;
-            const ep = season.episodes.find(e => e.id === episodeId);
-            if (!ep) return;
-
-            ep.isSpecial = !ep.isSpecial;
-            if (ep.isSpecial && !ep.specialLabel) {
-                ep.specialLabel = 'ESPECIAL';
-            }
-            saveDatabase();
-            renderSeasons();
-            showToast(ep.isSpecial ? `EP${String(ep.number).padStart(2, '0')} destacado como Especial!` : `Destaque especial removido.`, 'info');
-        }
-
-        function confirmDeleteEpisode(seasonId, episodeId) {
-            const season = seasonsDB.find(s => s.id === seasonId);
-            if (!season) return;
-            const ep = season.episodes.find(e => e.id === episodeId);
-            if (!ep) return;
-
-            openConfirmModal(
-                `Remover EP${String(ep.number).padStart(2, '0')}?`,
-                `Queres apagar "${ep.title}" da Temporada ${season.number}?`,
-                () => {
-                    season.episodes = season.episodes.filter(e => e.id !== episodeId);
-                    saveDatabase();
-                    renderSeasons();
-                    showToast('Episódio removido.', 'info');
-                }
-            );
-        }
-
-        /* -------------------- FILTERS & RESET -------------------- */
-        function toggleSpecialsFilter() {
-            filterOnlySpecials = !filterOnlySpecials;
-            const btn = document.getElementById('filterSpecialsBtn');
-            if (filterOnlySpecials) {
-                btn.classList.remove('bg-slate-950', 'text-slate-300', 'border-slate-800');
-                btn.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-500/50');
-            } else {
-                btn.classList.add('bg-slate-950', 'text-slate-300', 'border-slate-800');
-                btn.classList.remove('bg-amber-500/20', 'text-amber-300', 'border-amber-500/50');
-            }
-            renderSeasons();
-        }
-
-        function openResetConfirmModal() {
-            openConfirmModal(
-                'Limpar toda a Base de Dados?',
-                'Isto vai apagar todas as temporadas e episódios guardados no navegador.',
-                () => {
-                    seasonsDB = [];
-                    saveDatabase();
-                    renderSeasons();
-                    showToast('Base de dados limpa com sucesso.', 'info');
-                }
-            );
-        }
-
-        /* -------------------- RENDER ENGINE -------------------- */
-        function renderSeasons() {
-            const container = document.getElementById('seasonsContainer');
-            const emptyState = document.getElementById('emptyDatabaseState');
-            const filterToolbar = document.getElementById('filterToolbar');
-            const searchQuery = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-
-            updateGlobalStats();
-
-            if (seasonsDB.length === 0) {
-                container.innerHTML = '';
-                emptyState.classList.remove('hidden');
-                filterToolbar.classList.add('hidden');
-                filterToolbar.classList.remove('flex');
-                return;
-            }
-
-            emptyState.classList.add('hidden');
-            filterToolbar.classList.remove('hidden');
-            filterToolbar.classList.add('flex');
-
-            container.innerHTML = seasonsDB.map((season, idx) => {
-                // Filter episodes inside this season
-                const visibleEpisodes = season.episodes.filter(ep => {
-                    const matchesSpecial = !filterOnlySpecials || ep.isSpecial;
-                    const matchesSearch = !searchQuery || 
-                        ep.title.toLowerCase().includes(searchQuery) ||
-                        String(ep.number).includes(searchQuery) ||
-                        (ep.specialLabel && ep.specialLabel.toLowerCase().includes(searchQuery)) ||
-                        (ep.synopsis && ep.synopsis.toLowerCase().includes(searchQuery));
-                    return matchesSpecial && matchesSearch;
-                });
-
-                const specialCount = season.episodes.filter(e => e.isSpecial).length;
-
-                return `
-                    <article style="animation-delay: ${idx * 60}ms" class="animate-fade-in-up bg-slate-900/90 border ${season.isPremiered ? 'season-premiered-glow' : 'border-slate-800'} rounded-3xl overflow-hidden shadow-2xl transition-all">
-                        
-                        <!-- SEASON TABLE TOP HEADER -->
-                        <div class="p-5 sm:p-6 bg-gradient-to-r ${season.isPremiered ? 'from-emerald-950/30 via-slate-900 to-slate-900' : 'from-slate-900 via-[#12172b] to-slate-900'} border-b border-slate-800/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            
-                            <!-- Left: Season Title & Counters -->
-                            <div class="space-y-2">
-                                <div class="flex flex-wrap items-center gap-2.5">
-                                    <span class="px-3 py-1 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 font-display font-extrabold text-sm">
-                                        TEMPORADA ${season.number}
-                                    </span>
-                                    ${season.subtitle ? `<h2 class="font-display font-bold text-lg sm:text-xl text-white">${escapeHtml(season.subtitle)}</h2>` : ''}
-                                </div>
-
-                                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-                                    <span class="flex items-center gap-1.5">
-                                        <i class="fa-solid fa-list-ol text-cyan-400"></i>
-                                        <strong>${season.episodes.length}</strong> ${season.episodes.length === 1 ? 'episódio' : 'episódios'}
-                                    </span>
-                                    <span>•</span>
-                                    <span class="flex items-center gap-1.5 text-amber-300/90">
-                                        <i class="fa-solid fa-star text-amber-400"></i>
-                                        <strong>${specialCount}</strong> ${specialCount === 1 ? 'especial' : 'especiais'}
-                                    </span>
-                                </div>
-                            </div>
-
-                            <!-- Right: "TEMPORADA ESTREADA" Toggle Button + Actions -->
-                            <div class="flex flex-wrap items-center gap-2.5">
-                                
-                                <!-- Interactive Premiered Status Pill Button -->
-                                <button onclick="toggleSeasonPremiered('${season.id}')" title="Clica para alternar o estado de estreia desta temporada"
-                                    class="px-4 py-2.5 rounded-xl text-xs font-extrabold tracking-wide uppercase flex items-center gap-2 transition-all cursor-pointer border ${
-                                        season.isPremiered 
-                                        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/50 shadow-lg shadow-emerald-500/10 hover:bg-emerald-500/25' 
-                                        : 'bg-slate-800/90 text-slate-400 border-slate-700 hover:text-slate-200 hover:border-slate-600'
-                                    }">
-                                    <i class="fa-solid ${season.isPremiered ? 'fa-circle-check text-emerald-400 animate-pulse' : 'fa-clock text-slate-500'}"></i>
-                                    <span>${season.isPremiered ? 'Temporada Estreada' : 'Não Estreada'}</span>
-                                </button>
-
-                                <!-- Quick Add Episode to this Season -->
-                                <button onclick="openEpisodeModal('${season.id}')" class="px-3.5 py-2.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/30 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
-                                    <i class="fa-solid fa-plus"></i>
-                                    <span>Episódio</span>
-                                </button>
-
-                                <!-- Edit Season -->
-                                <button onclick="openSeasonModal('${season.id}')" title="Editar Temporada" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition cursor-pointer">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-
-                                <!-- Delete Season -->
-                                <button onclick="confirmDeleteSeason('${season.id}')" title="Apagar Temporada" class="p-2.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/70 text-rose-400 border border-rose-800/40 text-xs transition cursor-pointer">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- EPISODES TABLE -->
-                        ${visibleEpisodes.length === 0 ? `
-                            <div class="p-8 text-center">
-                                <p class="text-xs text-slate-500 mb-3">
-                                    ${season.episodes.length === 0 
-                                        ? 'Esta temporada ainda não tem episódios registados.' 
-                                        : 'Nenhum episódio corresponde ao filtro atual.'}
-                                </p>
-                                ${season.episodes.length === 0 ? `
-                                    <button onclick="openEpisodeModal('${season.id}')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold inline-flex items-center gap-2 transition">
-                                        <i class="fa-solid fa-plus"></i> Adicionar 1º Episódio
-                                    </button>
-                                ` : ''}
-                            </div>
-                        ` : `
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="bg-slate-950/70 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800/80">
-                                            <th class="py-3.5 px-4 sm:px-6 w-24">Código</th>
-                                            <th class="py-3.5 px-4">Título do Episódio</th>
-                                            <th class="py-3.5 px-4 hidden md:table-cell">Sinopse / Notas</th>
-                                            <th class="py-3.5 px-4 text-right sm:px-6">Ações</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-800/60 text-sm">
-                                        ${visibleEpisodes.map(ep => {
-                                            const epCode = `T${season.number} EP${String(ep.number).padStart(2, '0')}`;
-                                            return `
-                                                <tr class="${ep.isSpecial ? 'special-episode-row' : 'hover:bg-slate-800/35'} transition-colors group">
-                                                    <!-- Episode Code -->
-                                                    <td class="py-4 px-4 sm:px-6 whitespace-nowrap align-top sm:align-middle">
-                                                        <span class="inline-block px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold ${
-                                                            ep.isSpecial 
-                                                            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' 
-                                                            : 'bg-slate-800 text-slate-300 border border-slate-700'
-                                                        }">
-                                                            ${epCode}
-                                                        </span>
-                                                    </td>
-
-                                                    <!-- Title & Special Badge -->
-                                                    <td class="py-4 px-4 align-top sm:align-middle">
-                                                        <div class="flex flex-wrap items-center gap-2">
-                                                            <span class="${ep.isSpecial ? 'font-extrabold text-amber-100 text-sm sm:text-base' : 'font-semibold text-slate-100 text-sm'}">
-                                                                ${escapeHtml(ep.title)}
-                                                            </span>
-                                                            ${ep.isSpecial ? `
-                                                                <span class="badge-shimmer inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider text-slate-950 shadow-md">
-                                                                    <i class="fa-solid fa-star text-[9px]"></i>
-                                                                    ${escapeHtml(ep.specialLabel || 'ESPECIAL')}
-                                                                </span>
-                                                            ` : ''}
-                                                        </div>
-                                                        <!-- Mobile Synopsis Preview -->
-                                                        ${ep.synopsis ? `<p class="md:hidden text-xs text-slate-400 mt-1 line-clamp-2">${escapeHtml(ep.synopsis)}</p>` : ''}
-                                                    </td>
-
-                                                    <!-- Desktop Synopsis -->
-                                                    <td class="py-4 px-4 hidden md:table-cell text-xs text-slate-400 max-w-md">
-                                                        <p class="line-clamp-2">${ep.synopsis ? escapeHtml(ep.synopsis) : '<span class="text-slate-600 italic">Sem notas</span>'}</p>
-                                                    </td>
-
-                                                    <!-- Row Actions -->
-                                                    <td class="py-4 px-4 sm:px-6 text-right whitespace-nowrap align-top sm:align-middle">
-                                                        <div class="inline-flex items-center gap-1.5">
-                                                            <!-- Quick Star Toggle -->
-                                                            <button onclick="toggleEpisodeSpecialQuick('${season.id}', '${ep.id}')" title="${ep.isSpecial ? 'Remover destaque Especial' : 'Marcar como Especial (Parte 1/2)'}"
-                                                                class="p-2 rounded-lg border text-xs transition cursor-pointer ${
-                                                                    ep.isSpecial 
-                                                                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30' 
-                                                                    : 'bg-slate-800/80 text-slate-400 border-slate-700 hover:text-amber-300'
-                                                                }">
-                                                                <i class="fa-solid fa-star"></i>
-                                                            </button>
-
-                                                            <!-- Edit Episode -->
-                                                            <button onclick="openEpisodeModal('${season.id}', '${ep.id}')" title="Editar Episódio"
-                                                                class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs transition cursor-pointer">
-                                                                <i class="fa-solid fa-pen"></i>
-                                                            </button>
-
-                                                            <!-- Delete Episode -->
-                                                            <button onclick="confirmDeleteEpisode('${season.id}', '${ep.id}')" title="Eliminar Episódio"
-                                                                class="p-2 rounded-lg bg-rose-950/40 hover:bg-rose-900/70 text-rose-400 border border-rose-800/40 text-xs transition cursor-pointer">
-                                                                <i class="fa-solid fa-trash-can"></i>
-                                                            </button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            `;
-                                        }).join('')}
-                                    </tbody>
-                                </table>
-                            </div>
-                        `}
-                    </article>
-                `;
-            }).join('');
-        }
-
-        function updateGlobalStats() {
-            const totalSeasons = seasonsDB.length;
-            const premieredSeasons = seasonsDB.filter(s => s.isPremiered).length;
-            let totalEpisodes = 0;
-            let specialEpisodes = 0;
-
-            seasonsDB.forEach(s => {
-                totalEpisodes += s.episodes.length;
-                specialEpisodes += s.episodes.filter(e => e.isSpecial).length;
-            });
-
-            document.getElementById('statTotalSeasons').textContent = totalSeasons;
-            document.getElementById('statPremieredSeasons').textContent = premieredSeasons;
-            document.getElementById('statTotalEpisodes').textContent = totalEpisodes;
-            document.getElementById('statSpecialEpisodes').textContent = specialEpisodes;
-        }
-
-        /* -------------------- CONFIRMATION MODAL -------------------- */
-        function openConfirmModal(title, text, onConfirm) {
-            document.getElementById('confirmModalTitle').textContent = title;
-            document.getElementById('confirmModalText').textContent = text;
-            pendingConfirmCallback = onConfirm;
-
-            const actionBtn = document.getElementById('confirmModalActionBtn');
-            actionBtn.onclick = () => {
-                if (pendingConfirmCallback) pendingConfirmCallback();
-                closeConfirmModal();
-            };
-
-            const modal = document.getElementById('confirmModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeConfirmModal() {
-            const modal = document.getElementById('confirmModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            pendingConfirmCallback = null;
-        }
-
-        /* -------------------- UTILS & TOASTS -------------------- */
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const toast = document.createElement('div');
-
-            const styles = {
-                success: 'bg-emerald-950/95 border-emerald-500/60 text-emerald-200',
-                error: 'bg-rose-950/95 border-rose-500/60 text-rose-200',
-                warning: 'bg-amber-950/95 border-amber-500/60 text-amber-200',
-                info: 'bg-indigo-950/95 border-indigo-500/60 text-indigo-200'
-            };
-
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-xmark text-rose-400',
-                warning: 'fa-triangle-exclamation text-amber-400',
-                info: 'fa-circle-info text-indigo-400'
-            };
-
-            toast.className = `pointer-events-auto flex items-center gap-3 p-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-4 opacity-0 ${styles[type] || styles.info}`;
-            toast.innerHTML = `
-                <i class="fa-solid ${icons[type] || icons.info} text-base"></i>
-                <span class="flex-1">${message}</span>
-            `;
-
-            container.appendChild(toast);
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-4', 'opacity-0');
-            });
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-    </script>
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const seasons = loadSeasons();
+      const seriesNames = [...new Set(seasons.map((s) => s.series))].sort((a, b) => a.localeCompare(b, 'pt'));
+
+      // Sugestões no input de nova temporada
+      document.getElementById('seriesSuggestions').innerHTML = seriesNames
+        .map((n) => `<option value="${escapeHtml(n)}"></option>`)
+        .join('');
+
+      // Se o filtro ativo foi apagado, volta para ALL
+      if (activeSeriesFilter !== 'ALL' && !seriesNames.includes(activeSeriesFilter)) {
+        activeSeriesFilter = 'ALL';
+      }
+
+      // Pills de filtro por série
+      const pillsEl = document.getElementById('seriesFilterPills');
+      pillsEl.innerHTML =
+        `<button class="series-pill ${activeSeriesFilter === 'ALL' ? 'active' : ''}" onclick="setSeriesFilter('ALL')">Todas as Séries (${seriesNames.length})</button>` +
+        seriesNames.map((name) => `
+          <button class="series-pill ${activeSeriesFilter === name ? 'active' : ''}" onclick="setSeriesFilter('${escapeHtml(name).replace(/'/g, "\\'")}')">
+            ${escapeHtml(name)}
+          </button>
+        `).join('');
+
+      const totalEps = seasons.reduce((acc, s) => acc + s.episodes.length, 0);
+      document.getElementById('dbCounter').textContent =
+        `${seasons.length} ${seasons.length === 1 ? 'temporada' : 'temporadas'} • ${totalEps} ${totalEps === 1 ? 'episódio' : 'episódios'}`;
+
+      const filtered = activeSeriesFilter === 'ALL'
+        ? seasons
+        : seasons.filter((s) => s.series === activeSeriesFilter);
+
+      const container = document.getElementById('seasonsContainer');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <strong>Ainda não tens temporadas aqui.</strong>
+            <p style="font-size:0.86rem;margin-top:4px;">Usa o formulário acima para criar a primeira temporada da tua série.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((s) => {
+        const nextEpNum = s.episodes.length
+          ? Math.max(...s.episodes.map((e) => Number(e.number))) + 1
+          : 1;
+
+        const rows = s.episodes.length
+          ? s.episodes.map((ep) => `
+              <tr class="${ep.isSpecial ? 'special-row' : ''}">
+                <td><span class="ep-badge">EP${String(ep.number).padStart(2, '0')}</span></td>
+                <td>
+                  ${escapeHtml(ep.title)}
+                  ${ep.isSpecial ? `<span class="special-pill">✨ ${escapeHtml(ep.specialLabel || 'ESPECIAL')}</span>` : ''}
+                </td>
+                <td style="text-align:right;">
+                  <button class="btn btn-danger btn-sm" onclick="deleteEpisode('${s.id}', '${ep.id}')">Apagar</button>
+                </td>
+              </tr>
+            `).join('')
+          : `<tr><td colspan="3" style="text-align:center;color:var(--text-dim);padding:18px;">Sem episódios ainda.</td></tr>`;
+
+        return `
+          <article class="season-card ${s.aired ? 'aired' : ''}">
+            <div class="season-header">
+              <div>
+                <div class="series-tag">📺 ${escapeHtml(s.series)}</div>
+                <h3 class="season-title">Temporada ${s.number}</h3>
+                ${s.subtitle ? `<p class="season-subtitle">${escapeHtml(s.subtitle)}</p>` : ''}
+              </div>
+              <div class="season-controls">
+                <button class="status-toggle ${s.aired ? 'aired' : ''}" onclick="toggleAired('${s.id}')">
+                  ${s.aired ? '✅ Temporada Estreada' : '⏳ Não Estreada'}
+                </button>
+                <button class="btn btn-sm" onclick="renameSeasonSeries('${s.id}')">✏️ Mudar Série</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteSeason('${s.id}')">🗑️ Apagar</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:100px;">Nº</th>
+                    <th>Título do Episódio</th>
+                    <th style="width:110px;text-align:right;">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+
+            <div class="add-ep-bar">
+              <input id="ep-num-${s.id}" type="number" min="1" value="${nextEpNum}" placeholder="Nº" />
+              <input id="ep-title-${s.id}" type="text" placeholder="Título do episódio..." />
+              <label class="check-inline">
+                <input id="ep-spec-${s.id}" type="checkbox" /> Especial?
+              </label>
+              <input id="ep-tag-${s.id}" type="text" placeholder="Tag (ex: PARTE 1)" />
+              <button class="btn btn-accent btn-sm" onclick="addEpisode('${s.id}')">+ Adicionar Ep</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    render();
+  </script>
 </body>
 </html>
